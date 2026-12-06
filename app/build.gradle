@@ -10,15 +10,19 @@ plugins {
 
 def keystorePropertiesFile = rootProject.file("keystore.properties")
 def keystoreProperties = new Properties()
-keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
 
 android {
     signingConfigs {
         release {
-            storeFile = file(keystoreProperties["storeFile"])
-            storePassword = keystoreProperties["storePassword"]
-            keyAlias = keystoreProperties["keyAlias"]
-            keyPassword = keystoreProperties["keyPassword"]
+            if (keystorePropertiesFile.exists()) {
+                storeFile = file(keystoreProperties["storeFile"])
+                storePassword = keystoreProperties["storePassword"]
+                keyAlias = keystoreProperties["keyAlias"]
+                keyPassword = keystoreProperties["keyPassword"]
+            }
         }
     }
 
@@ -31,7 +35,7 @@ android {
         versionName = "3.3.0"
         multiDexEnabled = true
         signingConfig = signingConfigs.release
-        resourceConfigurations += ["en", "ar"]
+        resourceConfigurations += ["en", "ar", "bn", "ms", "tr", "ur"]
     }
 
     buildTypes {
@@ -85,7 +89,7 @@ android {
 
         implementation "com.firebaseui:firebase-ui-auth:8.0.0"
 
-        implementation "joda-time:joda-time:2.9.9"
+        implementation "joda-time:joda-time:2.15.1"
         implementation "com.github.PhilJay:MPAndroidChart:v3.0.1"
         implementation "com.github.bumptech.glide:glide:4.11.0"
 
